@@ -4,101 +4,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>DreamFrame Studios | Beyond Imagination</title>
-<meta name="description" content="DreamFrame Studios – 3D modelling, architectural walkthroughs and cinematic animated films.">
+<meta name="description" content="DreamFrame Studios creates premium 3D modelling, architectural visualisation, walkthroughs and cinematic animated advertising films.">
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold:#e6bd70;
+  --gold2:#a97832;
+  --black:#080808;
+  --muted:#a5a5a5;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#080808;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:25px 8%;border-bottom:1px solid #30240f}
-.logo{font-size:25px;color:#d9ad52;font-weight:bold;letter-spacing:3px}
-nav a{color:#ddd;text-decoration:none;margin-left:24px;font-size:13px}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px;background:radial-gradient(ellipse at center,#38270e 0%,#111 40%,#080808 75%)}
-.emblem{width:145px;height:145px;border:2px solid #d8ae57;border-radius:25px;display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 0 45px #a8782755;margin-bottom:40px;animation:float 4s ease-in-out infinite}
-.emblem span{font-size:65px;font-weight:bold;color:#e6bd69;transform:rotate(8deg)}
-@keyframes float{50%{transform:rotate(8deg) translateY(-12px)}}
-h1{font-size:clamp(38px,7vw,76px);letter-spacing:5px;color:#e7bd6b}
-.hero p{color:#ccc;margin:22px 0;line-height:1.8;max-width:650px}
-.btn{display:inline-block;padding:15px 30px;background:#d6aa55;color:#111;text-decoration:none;font-weight:bold;border-radius:3px;margin:10px}
-section{padding:85px 8%;text-align:center}
-h2{font-size:34px;color:#e2b75e;margin-bottom:18px}
-.sub{color:#aaa;margin-bottom:45px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.service{background:linear-gradient(145deg,#211b12,#101010);border:1px solid #60491f;padding:35px 22px;border-radius:12px;transition:.4s}
-.service:hover{transform:translateY(-10px) rotateX(5deg);border-color:#e5b75c;box-shadow:0 15px 40px #000}
-.service h3{color:#e2b75e;margin:15px 0}
-.service p{color:#aaa;line-height:1.7;font-size:14px}
-.icon{font-size:42px}
-.about{background:#111}
-footer{padding:35px;text-align:center;border-top:1px solid #45351c;color:#999;line-height:2}
-@media(max-width:600px){header{padding:20px 5%;flex-wrap:wrap;gap:15px}nav a{margin-left:10px;font-size:11px}section{padding:65px 6%}}
+html{scroll-behavior:smooth}
+body{
+ background:var(--black);
+ color:#fff;
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+#particles{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:0;opacity:.65;
+}
+header,.hero,section,footer{position:relative;z-index:1}
+header{
+ position:fixed;top:0;width:100%;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:22px 7%;
+ background:#080808d9;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #b68a4030;
+}
+.brand{
+ font-family:Orbitron,sans-serif;
+ color:var(--gold);font-weight:700;
+ letter-spacing:3px;font-size:19px;
+}
+nav{display:flex;gap:27px}
+nav a{
+ color:#ccc;font-size:11px;
+ letter-spacing:1.5px;transition:.3s;
+}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:var(--gold);
+ border:1px solid #8e682f;padding:8px 12px}
+.hero{
+ min-height:100vh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:130px 20px 70px;
+ background:radial-gradient(ellipse at 50% 42%,#573b1830,transparent 52%);
+}
+.eyebrow{
+ color:var(--gold);font-size:11px;
+ letter-spacing:5px;margin-bottom:30px;
+}
+.logo3d{
+ width:175px;height:175px;
+ display:grid;place-items:center;
+ border:2px solid var(--gold);
+ border-radius:32px;
+ background:linear-gradient(145deg,#352610,#080808 55%,#20160a);
+ box-shadow:0 0 25px #d8a94c55,inset 0 0 25px #d8a94c22;
+ transform:perspective(600px) rotateY(-15deg) rotateX(8deg);
+ animation:logoFloat 5s ease-in-out infinite;
+ position:relative;margin-bottom:40px;
+}
+.logo3d:before{
+ content:"";position:absolute;inset:9px;
+ border:1px solid #d5a74e66;border-radius:23px;
+}
+.logo3d span{
+ font-family:Orbitron,sans-serif;
+ font-size:65px;font-weight:800;
+ letter-spacing:-9px;padding-right:9px;
+ background:linear-gradient(135deg,#fff1c1,#d4a34b,#fff0b0,#8d5d22);
+ color:transparent;background-clip:text;
+ text-shadow:0 8px 20px #b7832b66;
+}
+@keyframes logoFloat{
+ 0%,100%{transform:perspective(600px) rotateY(-15deg) rotateX(8deg) translateY(0)}
+ 50%{transform:perspective(600px) rotateY(15deg) rotateX(-5deg) translateY(-14px)}
+}
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(30px,6vw,70px);
+ letter-spacing:clamp(2px,1vw,8px);
+ background:linear-gradient(90deg,#fff0c1,#d5a448,#fff0c1);
+ color:transparent;background-clip:text;
+}
+.tagline{
+ font-size:clamp(13px,2vw,18px);
+ letter-spacing:4px;color:#ddd;margin:17px 0;
+}
+.description{
+ color:#999;max-width:680px;
+ line-height:1.9;font-size:14px;margin:10px auto 30px;
+}
+.buttons{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.btn{
+ padding:15px 25px;border:1px solid var(--gold);
+ font-size:11px;letter-spacing:2px;
+ transition:.3s;display:inline-block;
+}
+.btn.primary{background:linear-gradient(120deg,#e8c47a,#9e6c27);color:#080808;font-weight:700}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px #d8a94c55}
+.scroll{
+ position:absolute;bottom:25px;color:#9d7b43;
+ font-size:10px;letter-spacing:4px;
+}
+section{padding:105px 8%;text-align:center}
+.section-label{color:var(--gold);letter-spacing:4px;font-size:10px;margin-bottom:15px}
+h2{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(25px,4vw,40px);
+ margin-bottom:17px;
+}
+.gold{color:var(--gold)}
+.intro{color:var(--muted);font-size:14px;line-height:1.9;margin:0 auto 45px;max-width:650px}
+.services{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.card{
+ background:linear-gradient(145deg,#17140e,#0d0d0d);
+ border:1px solid #80602d55;
+ padding:35px 22px;min-height:235px;
+ transition:.4s;
+}
+.card:hover{
+ transform:translateY(-9px);
+ border-color:var(--gold);
+ box-shadow:0 15px 35px #000;
+}
+.card .symbol{font-size:37px;margin-bottom:20px}
+.card h3{font-family:Orbitron,sans-serif;font-size:14px;color:var(--gold);margin-bottom:15px}
+.card p{font-size:12px;line-height:1.8;color:#aaa}
+.about{
+ background:linear-gradient(90deg,#17120a,#0b0b0b,#17120a);
+ border-top:1px solid #72552b55;
+ border-bottom:1px solid #72552b55;
+}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:55px;align-items:center;text-align:left;
+}
+.about-visual{
+ min-height:300px;display:grid;place-items:center;
+ background:radial-gradient(circle,#553a1d55,transparent 65%);
+}
+.about-visual .logo3d{margin:0}
+.about-copy p{color:#aaa;line-height:2;font-size:14px;margin:20px 0}
+.portfolio{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.project{
+ min-height:200px;padding:25px;
+ display:flex;flex-direction:column;justify-content:flex-end;
+ text-align:left;
+ border:1px solid #8d6a3155;
+ background:linear-gradient(145deg,#392a17,#121212 65%);
+ transition:.4s;
+}
+.project:hover{border-color:var(--gold);transform:scale(1.025)}
+.project .number{color:#e7bd70;font-size:11px;letter-spacing:3px}
+.project h3{font-family:Orbitron,sans-serif;font-size:15px;margin:12px 0}
+.project p{font-size:12px;color:#aaa}
+.contact{
+ background:radial-gradient(ellipse at center,#3d2a1233,transparent 70%);
+}
+.contact-box{
+ max-width:750px;margin:auto;padding:45px 20px;
+ border:1px solid #92703a66;
+ background:#15110b99;
+}
+.contact-box p{color:#aaa;line-height:1.9;margin:20px 0}
+footer{
+ padding:35px 8%;text-align:center;
+ border-top:1px solid #70542b55;
+ color:#888;font-size:11px;line-height:2.3;
+}
+footer strong{color:var(--gold);letter-spacing:3px}
+.whatsapp{
+ position:fixed;bottom:24px;right:22px;z-index:30;
+ background:#167b45;color:white;padding:14px 19px;
+ border-radius:35px;font-size:12px;
+ box-shadow:0 5px 25px #000;
+}
+@media(max-width:850px){
+ .services{grid-template-columns:repeat(2,1fr)}
+ .portfolio{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ header{padding:18px 5%}
+ .brand{font-size:14px}
+ nav{
+ display:none;position:absolute;top:65px;left:0;width:100%;
+ flex-direction:column;text-align:center;background:#101010;
+ padding:25px;
+ }
+ nav.show{display:flex}
+ .menu{display:block}
+ .services,.portfolio{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr;text-align:center}
+ section{padding:75px 6%}
+ .logo3d{width:145px;height:145px}
+ .logo3d span{font-size:53px}
+}
 </style>
 </head>
+
 <body>
+<canvas id="particles"></canvas>
+
 <header>
-<div class="logo">DF | DREAMFRAME</div>
-<nav>
-<a href="#home">HOME</a>
-<a href="#services">SERVICES</a>
-<a href="#about">ABOUT</a>
-<a href="#contact">CONTACT</a>
-</nav>
+ <a class="brand" href="#home">DF / DREAMFRAME</a>
+ <button class="menu" onclick="document.querySelector('nav').classList.toggle('show')">MENU</button>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#services">SERVICES</a>
+  <a href="#about">ABOUT</a>
+  <a href="#portfolio">PORTFOLIO</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
 </header>
 
 <main>
 <div class="hero" id="home">
-<div class="emblem"><span>DF</span></div>
-<h1>DREAMFRAME STUDIOS</h1>
-<p>WE CREATE BEYOND IMAGINATION.<br>
-Premium 3D Visualisation, Architectural Walkthroughs
-& Cinematic Animated Films.</p>
-<a class="btn" href="#services">EXPLORE OUR SERVICES</a>
-<a class="btn" href="https://wa.me/919344001319">CONTACT US</a>
+ <div class="eyebrow">WELCOME TO THE FUTURE OF CREATIVITY</div>
+ <div class="logo3d"><span>DF</span></div>
+ <h1>DREAMFRAME STUDIOS</h1>
+ <div class="tagline">BEYOND IMAGINATION</div>
+ <p class="description">
+  We transform imagination into extraordinary visual experiences.
+  Discover the world of 3D modelling, architectural visualisation,
+  cinematic walkthroughs and animated advertising films.
+ </p>
+ <div class="buttons">
+  <a class="btn primary" href="#services">EXPLORE SERVICES</a>
+  <a class="btn" href="https://wa.me/919344001319">START A PROJECT</a>
+ </div>
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
 </div>
 
 <section id="services">
-<h2>OUR SERVICES</h2>
-<p class="sub">Turning your imagination into reality.</p>
-<div class="services">
-<div class="service">
-<div class="icon">🏛️</div>
-<h3>3D Architectural</h3>
-<p>Realistic interior, exterior and architectural visualisation.</p>
-</div>
-<div class="service">
-<div class="icon">🏠</div>
-<h3>3D Walkthrough</h3>
-<p>Cinematic virtual property tours and animated walkthroughs.</p>
-</div>
-<div class="service">
-<div class="icon">🎬</div>
-<h3>Animated Ad Films</h3>
-<p>Creative promotional films for all types of businesses.</p>
-</div>
-<div class="service">
-<div class="icon">✨</div>
-<h3>3D Modelling</h3>
-<p>Professional 3D models, product renders and visual effects.</p>
-</div>
-</div>
+ <div class="section-label">WHAT WE CREATE</div>
+ <h2>OUR <span class="gold">SERVICES</span></h2>
+ <p class="intro">Creative technology meets cinematic storytelling. We bring your ideas to life.</p>
+ <div class="services">
+  <article class="card">
+   <div class="symbol">🏛️</div>
+   <h3>3D MODELLING</h3>
+   <p>Detailed 3D models, product visualisation and realistic digital environments.</p>
+  </article>
+  <article class="card">
+   <div class="symbol">🏠</div>
+   <h3>3D WALKTHROUGHS</h3>
+   <p>Immersive architectural interior and exterior walkthrough experiences.</p>
+  </article>
+  <article class="card">
+   <div class="symbol">🎬</div>
+   <h3>ANIMATED AD FILMS</h3>
+   <p>Engaging animated promotional films for businesses and brands.</p>
+  </article>
+  <article class="card">
+   <div class="symbol">✨</div>
+   <h3>3D VISUALISATION</h3>
+   <p>Photorealistic renders, creative concepts and cinematic visual effects.</p>
+  </article>
+ </div>
 </section>
 
 <section class="about" id="about">
-<h2>ABOUT DREAMFRAME</h2>
-<p class="sub">A creative production studio driven by imagination, technology and storytelling.</p>
-<h3 style="color:#d9ad52">YOUR VISION. OUR CREATION.</h3>
+ <div class="about-grid">
+  <div class="about-visual">
+   <div class="logo3d"><span>DF</span></div>
+  </div>
+  <div class="about-copy">
+   <div class="section-label">OUR CREATIVE VISION</div>
+   <h2>WE CREATE <span class="gold">BEYOND</span> LIMITS</h2>
+   <p>DreamFrame Studios is a creative production brand focused on visual storytelling, 3D design and digital experiences.</p>
+   <p>From architectural concepts to animated brand films, our goal is to transform every vision into an unforgettable visual experience.</p>
+   <a class="btn primary" href="#contact">WORK WITH US</a>
+  </div>
+ </div>
 </section>
 
-<section id="contact">
-<h2>LET'S CREATE SOMETHING AMAZING</h2>
-<p class="sub">Have a project? Let's bring your ideas to life.</p>
-<a class="btn" href="https://wa.me/919344001319">CHAT ON WHATSAPP</a>
+<section id="portfolio">
+ <div class="section-label">OUR CREATIVE WORLD</div>
+ <h2>PROJECT <span class="gold">SHOWCASE</span></h2>
+ <p class="intro">Explore the creative fields we work in. More project showcases coming soon.</p>
+ <div class="portfolio">
+  <article class="project">
+   <span class="number">01 / ARCHITECTURE</span>
+   <h3>ARCHITECTURAL VISUALS</h3>
+   <p>Interior and exterior 3D concepts</p>
+  </article>
+  <article class="project">
+   <span class="number">02 / REAL ESTATE</span>
+   <h3>VIRTUAL WALKTHROUGHS</h3>
+   <p>Immersive property experiences</p>
+  </article>
+  <article class="project">
+   <span class="number">03 / ADVERTISING</span>
+   <h3>ANIMATED BRAND FILMS</h3>
+   <p>Creative commercial storytelling</p>
+  </article>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="contact-box">
+  <div class="section-label">YOUR IDEA STARTS HERE</div>
+  <h2>LET'S CREATE <span class="gold">MAGIC</span></h2>
+  <p>Have an idea, a project or a business that needs a creative visual identity? Let's talk.</p>
+  <a class="btn primary" href="https://wa.me/919344001319">CONTACT ON WHATSAPP</a>
+  <p>India | Worldwide Creative Services</p>
+ </div>
 </section>
 </main>
 
 <footer>
-DREAMFRAME STUDIOS<br>
-Beyond Imagination | Beyond Expectations<br>
-© 2026 DreamFrame Studios. All Rights Reserved.
+ <strong>DREAMFRAME STUDIOS</strong><br>
+ BEYOND IMAGINATION<br>
+ © 2026 DreamFrame Studios. All Rights Reserved.
 </footer>
+
+<a class="whatsapp" href="https://wa.me/919344001319">WhatsApp ↗</a>
+
+<script>
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+for(let i=0;i<65;i++){
+ particles.push({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.8+.4,
+  s:Math.random()*.35+.1
+ });
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.y-=p.s;
+  if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(225,180,95,.65)";
+  ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
 </body>
 </html>
