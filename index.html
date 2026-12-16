@@ -533,5 +533,118 @@ if (canvas && logo && !mobile && !reduced && !lowData) {
 }
 </script>
 
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const canvas = document.getElementById('hero3d');
+const logo = document.getElementById('heroLogo');
+
+const mobile = window.matchMedia('(max-width:700px)').matches;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lowData = navigator.connection?.saveData;
+
+if (canvas && logo && !mobile && !reduced && !lowData) {
+  try {
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: false,
+      powerPreference: 'low-power'
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(175, 175);
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.z = 5;
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const gold = new THREE.MeshStandardMaterial({
+      color: 0xd6a64d,
+      metalness: 0.9,
+      roughness: 0.22
+    });
+
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1.05, 0.035, 12, 80),
+      gold
+    );
+    group.add(ring);
+
+    const innerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.82, 0.018, 8, 64),
+      new THREE.MeshStandardMaterial({
+        color: 0xffe2a0,
+        metalness: 0.9,
+        roughness: 0.2
+      })
+    );
+    group.add(innerRing);
+
+    const gem = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.16, 1),
+      gold
+    );
+    group.add(gem);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+    const light = new THREE.PointLight(0xffc76b, 35);
+    light.position.set(2, 3, 4);
+    scene.add(light);
+
+    let pointerX = 0;
+    let pointerY = 0;
+
+    logo.addEventListener('pointermove', event => {
+      const rect = logo.getBoundingClientRect();
+      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.5;
+      pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.5;
+    });
+
+    logo.addEventListener('pointerleave', () => {
+      pointerX = 0;
+      pointerY = 0;
+    });
+
+    let running = false;
+    let frame;
+
+    function animate() {
+      if (!running) return;
+
+      group.rotation.y += (pointerX - group.rotation.y) * 0.035;
+      group.rotation.x += (-pointerY - group.rotation.x) * 0.035;
+      ring.rotation.z += 0.003;
+      gem.rotation.y += 0.012;
+
+      renderer.render(scene, camera);
+      frame = requestAnimationFrame(animate);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      running = entries[0].isIntersecting;
+
+      if (running) {
+        cancelAnimationFrame(frame);
+        animate();
+      } else {
+        cancelAnimationFrame(frame);
+      }
+    });
+
+    observer.observe(logo);
+
+  } catch (error) {
+    console.warn('3D animation unavailable:', error);
+  }
+}
+</script>
+
 </body>
 </html>
