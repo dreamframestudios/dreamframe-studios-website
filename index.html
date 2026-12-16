@@ -316,15 +316,57 @@ footer strong{color:var(--gold);letter-spacing:3px}
  </div>
 </section>
 
+
 <section class="contact" id="contact">
  <div class="contact-box">
   <div class="section-label">YOUR IDEA STARTS HERE</div>
   <h2>LET'S CREATE <span class="gold">MAGIC</span></h2>
-  <p>Have an idea, a project or a business that needs a creative visual identity? Let's talk.</p>
-  <a class="btn primary" href="https://wa.me/919344001319">CONTACT ON WHATSAPP</a>
+  <p>Tell us about your dream project. Let's bring your imagination to life.</p>
+
+  <form onsubmit="event.preventDefault(); const f=this; const msg='DREAMFRAME STUDIOS - NEW ENQUIRY%0A'+'Name: '+encodeURIComponent(f.name.value)+'%0A'+'Mobile: '+encodeURIComponent(f.phone.value)+'%0A'+'Service: '+encodeURIComponent(f.service.value)+'%0A'+'Budget: '+encodeURIComponent(f.budget.value)+'%0A'+'Project Details: '+encodeURIComponent(f.details.value); window.open('https://wa.me/919344001319?text='+msg,'_blank');"
+   style="max-width:550px;margin:30px auto;text-align:left;">
+
+   <input name="name" placeholder="Your Name" required
+    style="width:100%;padding:15px;margin:8px 0;background:#111;color:white;border:1px solid #b58a43;border-radius:6px;">
+
+   <input name="phone" type="tel" placeholder="Mobile Number" required
+    style="width:100%;padding:15px;margin:8px 0;background:#111;color:white;border:1px solid #b58a43;border-radius:6px;">
+
+   <select name="service" required
+    style="width:100%;padding:15px;margin:8px 0;background:#111;color:white;border:1px solid #b58a43;border-radius:6px;">
+    <option value="">Select Your Service</option>
+    <option>3D Modelling</option>
+    <option>Architectural 3D Walkthrough</option>
+    <option>3D Visualisation</option>
+    <option>Animated Ad Films</option>
+    <option>Other Creative Services</option>
+   </select>
+
+   <select name="budget" required
+    style="width:100%;padding:15px;margin:8px 0;background:#111;color:white;border:1px solid #b58a43;border-radius:6px;">
+    <option value="">Select Project Budget</option>
+    <option>Below ₹10,000</option>
+    <option>₹10,000 - ₹25,000</option>
+    <option>₹25,000 - ₹50,000</option>
+    <option>₹50,000 - ₹1,00,000</option>
+    <option>Above ₹1,00,000</option>
+    <option>Need Consultation</option>
+   </select>
+
+   <textarea name="details" placeholder="Tell us about your project..."
+    required rows="4"
+    style="width:100%;padding:15px;margin:8px 0;background:#111;color:white;border:1px solid #b58a43;border-radius:6px;box-sizing:border-box;"></textarea>
+
+   <button type="submit" class="btn primary"
+    style="width:100%;padding:16px;cursor:pointer;">
+    SEND ENQUIRY ON WHATSAPP
+   </button>
+  </form>
+
   <p>India | Worldwide Creative Services</p>
  </div>
 </section>
+
 </main>
 
 <footer>
