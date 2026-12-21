@@ -538,14 +538,14 @@ title.classList.add("df-letters");
 /* Continuous hero title motion: big, floating 3D gold title with a repeating shine sweep. */
 .hero{perspective:900px}
 .hero::before{opacity:.15;animation-duration:24s}
-.hero::after{content:"";position:absolute;inset:-12% 0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,216,130,.95) 1.7px,transparent 2.4px),radial-gradient(rgba(255,190,70,.8) 1.2px,transparent 1.9px),radial-gradient(ellipse at 50% 42%,rgba(212,175,55,.30),transparent 58%);background-size:104px 104px,168px 168px,100% 100%;background-position:0 0,54px 82px,50% 50%;animation:dfParticles 6s ease-in-out infinite alternate}
+  .hero::after{content:"";position:absolute;inset:-12% 0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,216,130,.95) 1.7px,transparent 2.4px),radial-gradient(rgba(255,190,70,.8) 1.2px,transparent 1.9px),radial-gradient(ellipse at 50% 42%,rgba(212,175,55,.30),transparent 58%);background-size:104px 104px,168px 168px,100% 100%;background-position:0 0,54px 82px,50% 50%;animation:dfParticles 6s ease-in-out infinite alternate}
 @keyframes dfParticles{from{transform:translateY(16px);opacity:.38}to{transform:translateY(-20px);opacity:.78}}
 .hero h1.hero-title{font-size:clamp(44px,6.4vw,86px);line-height:1.08;letter-spacing:.04em;transform-style:preserve-3d;will-change:transform,filter;animation:dfTitleIntro 1.7s cubic-bezier(.16,1,.3,1) both,dfTitleFloat 4.6s ease-in-out 1.75s infinite}
 @keyframes dfTitleFloat{0%,100%{transform:translateY(0) rotateX(7deg) rotateY(-9deg) scale(1);filter:drop-shadow(0 3px 0 #6b4a00) drop-shadow(0 7px 0 rgba(60,38,0,.78)) drop-shadow(0 16px 24px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(212,175,55,.5))}50%{transform:translateY(-14px) rotateX(-6deg) rotateY(9deg) scale(1.035);filter:drop-shadow(0 3px 0 #7a5500) drop-shadow(0 8px 0 rgba(60,38,0,.8)) drop-shadow(0 22px 30px rgba(0,0,0,.7)) drop-shadow(0 0 44px rgba(255,200,60,.95))}}
 .hero h1 .df-letter{background-image:linear-gradient(112deg,#8a5a00 0%,#d4af37 28%,#fff3b0 46%,#fff 50%,#ffe27a 54%,#b8860b 74%,#7a4d00 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:50% 82%;animation:dfLetterIntro .95s cubic-bezier(.16,1,.3,1) both,dfLetterShine 3.4s ease-in-out infinite,dfLetterWave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*65ms),calc(2s + var(--i)*95ms),calc(1.85s + var(--i)*110ms)}
 @keyframes dfLetterShine{0%{background-position:115% 50%;filter:brightness(1)}18%{background-position:0% 50%;filter:brightness(2.15) drop-shadow(0 0 15px rgba(255,220,120,.98))}38%,100%{background-position:-15% 50%;filter:brightness(1)}}
 @keyframes dfLetterWave{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-9px) rotateX(18deg)}}
-@media(max-width:640px){.hero h1.hero-title{font-size:11.2vw;letter-spacing:.02em;line-height:1.12}.hero h1 .df-space{display:block;width:0;height:.1em}}
+@media(max-width:640px){.hero h1.hero-title{font-size:9.4vw;letter-spacing:.02em;line-height:1.12}.hero h1 .df-space{display:block;width:0;height:.1em}}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero h1.hero-title,.hero h1 .df-letter{animation:none!important}.hero h1.hero-title{transform:none}}
 </style>
 </body>
